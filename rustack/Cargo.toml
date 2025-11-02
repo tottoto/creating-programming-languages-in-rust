@@ -1,0 +1,3 @@
+[package]
+name = "rustack"
+edition = "2024"
