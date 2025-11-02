@@ -1,20 +1,45 @@
 fn main() {
     let mut stack = Vec::new();
 
-    stack.push(42);
-    stack.push(36);
+    for line in std::io::stdin().lines().map_while(Result::ok) {
+        for word in line.split_whitespace() {
+            if let Ok(parsed) = word.parse::<i32>() {
+                stack.push(parsed);
+            } else {
+                match word {
+                    "+" => add(&mut stack),
+                    "-" => sub(&mut stack),
+                    "*" => mul(&mut stack),
+                    "/" => div(&mut stack),
+                    _ => panic!("{word:?} could not be parsed"),
+                }
+            }
+        }
 
-    add(&mut stack);
-
-    stack.push(22);
-
-    add(&mut stack);
-
-    println!("stack: {stack:?}");
+        println!("stack: {stack:?}");
+    }
 }
 
 fn add(stack: &mut Vec<i32>) {
     let lhs = stack.pop().unwrap();
     let rhs = stack.pop().unwrap();
     stack.push(lhs + rhs);
+}
+
+fn sub(stack: &mut Vec<i32>) {
+    let lhs = stack.pop().unwrap();
+    let rhs = stack.pop().unwrap();
+    stack.push(lhs - rhs);
+}
+
+fn mul(stack: &mut Vec<i32>) {
+    let lhs = stack.pop().unwrap();
+    let rhs = stack.pop().unwrap();
+    stack.push(lhs * rhs);
+}
+
+fn div(stack: &mut Vec<i32>) {
+    let lhs = stack.pop().unwrap();
+    let rhs = stack.pop().unwrap();
+    stack.push(lhs / rhs);
 }
